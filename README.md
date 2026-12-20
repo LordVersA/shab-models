@@ -2,6 +2,8 @@
 
 Ready 3D models with their motion, as GLB. Each is built by a Python recipe with [shab-modeling](https://github.com/LordVersA/shab-modeling), and every folder has the same files, so people and programs can find and use them the same way.
 
+**[Search them and turn them round in 3D](https://lordversa.github.io/shab-models/)**
+
 <!-- gallery -->
 
 | | | |
@@ -28,4 +30,4 @@ The models are in metres, stand on the floor at 0 and open in three.js, Blender,
 
 ## License
 
-[MIT](LICENSE), models and recipes.
+[MIT](LICENSE), models and recipes. The web page shows them with [model-viewer](https://modelviewer.dev), [Apache 2.0](viewer/LICENSE).
