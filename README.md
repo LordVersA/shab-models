@@ -1,4 +1,4 @@
-# shab-models
+# Shab Models
 
 Ready 3D models with their motion, as GLB. Each is built by a Python recipe with [shab-modeling](https://github.com/LordVersA/shab-modeling), and every folder has the same files, so people and programs can find and use them the same way.
 

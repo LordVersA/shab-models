@@ -70,7 +70,7 @@ function swap() {
 	current = m;
 	viewer?.remove();
 	viewer = null;
-	document.title = m ? `${m.title}, shab-models` : 'shab-models';
+	document.title = m ? `${m.title}, Shab Models` : 'Shab Models';
 	if (!m) {
 		box.close();
 		if (opening?.loaded && !still) run(opening);
