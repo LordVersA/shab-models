@@ -1,4 +1,4 @@
-"""The library's one tool. Python 3 only; `add` also needs Blender, ffmpeg and a checkout of shab-modeling.
+"""The library's one tool. Python 3 only; `index` also needs ffmpeg; `add` needs Blender and a checkout of shab-modeling too.
 
 python3 tools/library.py add <id> <build folder of ./make.sh>   [--toolkit ../shab-modeling]
 python3 tools/library.py index      rewrites what is made from the cards: index.json, llms.txt, sitemap.xml, a page per model, the gallery
@@ -26,6 +26,7 @@ FILES = ('model.glb', 'model.json', 'recipe.py', 'hero.jpg', 'looks.jpg', 'form.
 OPTIONAL = ('brief.md',)
 CATEGORIES = ('architecture', 'character', 'container', 'furniture', 'room', 'street')
 WRITTEN = ('title', 'description', 'category', 'tags', 'status')     # by a person; `add` fills in the rest
+SMALL = 800     # pixels, the picture in the list
 LIMIT = 10_000_000     # bytes, each file
 MARK = '<!-- gallery -->'
 
@@ -124,12 +125,20 @@ def page_text(m):
         facts=''.join(f'<dt class="opacity-70">{k}</dt><dd class="font-semibold">{escape(v)}</dd>' for k, v in facts.items()))
 
 
+def tile(m, i):
+    """In the page itself, so that it is there before any script and for who reads without one."""
+    wide = 'lg:col-span-5' if m['status'] == 'approved' else 'lg:col-span-3'
+    return (f'\n\t\t<a class="tile md:col-span-2 {wide}" href="model/{m["id"]}/" data-id="{m["id"]}" title="{escape(m["description"])}"><span class="case">'
+            f'<img src="model/{m["id"]}/small.jpg" width="{SMALL}" height="{SMALL}" alt="{escape(m["title"])}, 3D model"{" loading=lazy" if i > 2 else ""}>'
+            f'<span class="plinth"><b>{escape(m["title"])}</b><small>{"Moves, %g seconds" % round(m["seconds"], 1) if m["seconds"] else "Stands still"}</small></span></span></a>')
+
+
 def home_text():
-    links = ''.join(f'<a class="col-span-2 lg:col-span-5" href="model/{m["id"]}/"><b>{escape(m["title"])}</b> {escape(m["description"])}</a>' for m in rows())
+    tiles = ''.join(tile(m, i) for i, m in enumerate(sorted(rows(), key=lambda m: m['status'])))
     data = {'@type': 'CollectionPage', 'name': 'Shab Models', 'url': SITE, 'description': ABOUT, 'license': 'https://opensource.org/license/mit',
             'isBasedOn': {'@type': 'SoftwareSourceCode', 'name': 'Shab Modeling', 'codeRepository': TOOLKIT, 'programmingLanguage': 'Python'},
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': schema(m)} for i, m in enumerate(rows(), 1)]}}
-    text = between((ROOT/'index.html').read_text(), '<!-- models -->', links)
+    text = between((ROOT/'index.html').read_text(), '<!-- models -->', tiles)
     return between(text, '<!-- data -->', f'<script type="application/ld+json">{script(data)}</script>')
 
 
@@ -170,12 +179,26 @@ def made():
             **{f'model/{m["id"]}/index.html': page_text(m) for m in rows()}}
 
 
+def small(name):
+    """The hero picture for the list, a tenth of the bytes."""
+    src, out = MODELS/name/'hero.jpg', ROOT/f'model/{name}/small.jpg'
+    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'scale={SMALL}:-1:flags=lanczos', '-q:v', '4', out], check=True)
+
+
 def index():
+    bad = list(faults())     # ids become paths and links: nothing is written from a card that breaks a rule
+    if bad:
+        sys.exit('\n'.join(bad))
     files = made()
-    shutil.rmtree(ROOT/'model', ignore_errors=True)
+    for old in (ROOT/'model').glob('*'):
+        if not (MODELS/old.name).is_dir():
+            shutil.rmtree(old)
     for path, text in files.items():
         (ROOT/path).parent.mkdir(parents=True, exist_ok=True)
         (ROOT/path).write_text(text)
+    for m in rows():
+        small(m['id'])
 
 
 def add(name, build, toolkit):
@@ -258,7 +281,8 @@ def check():
     if not bad:
         files = made()
         old = [p for p, text in files.items() if not (ROOT/p).exists() or (ROOT/p).read_text() != text]
-        old += [str(p.relative_to(ROOT)) for p in (ROOT/'model').glob('*/*') if str(p.relative_to(ROOT)) not in files]
+        have, want = {str(p.relative_to(ROOT)) for p in (ROOT/'model').glob('*/*')}, {p for p in files if p.startswith('model/')} | {f'model/{m["id"]}/small.jpg' for m in rows()}
+        old += sorted((have ^ want)-set(old))
         bad = [f'old, run python3 tools/library.py index: {p}' for p in old]
     if bad:
         sys.exit('\n'.join(bad))

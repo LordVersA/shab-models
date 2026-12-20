@@ -1,5 +1,3 @@
-import '../viewer/model-viewer.min.js'; // @google/model-viewer 4.4.0, Apache 2.0
-
 const $ = s => document.querySelector(s),
 	make = (tag, props) => Object.assign(document.createElement(tag), props),
 	box = $('#box'),
@@ -8,17 +6,64 @@ const $ = s => document.querySelector(s),
 	EXPOSURE = { day: 0.8, night: 1.25 };
 const plain = s => s.toLowerCase().replace(/_/g, ' ');
 const metres = v => (v < 1 ? `${Math.round(v * 100)} cm` : `${v.toFixed(2)} m`);
+/* files that are waited for, counted as they come. Each is fetched once */
+const files = new Map(),
+	watching = new Set();
+function bring(url, size) {
+	if (files.has(url)) return files.get(url);
+	const f = { size, got: 0 };
+	f.url = (async () => {
+		const answer = await fetch(url);
+		if (!answer.ok) throw new Error(answer.status);
+		const parts = [], reader = answer.body.getReader();
+		for (let r; !(r = await reader.read()).done; ) {
+			parts.push(r.value);
+			f.got += r.value.length;
+			watching.forEach(draw => draw());
+		}
+		return URL.createObjectURL(new Blob(parts, { type: url.endsWith('.js') ? 'text/javascript' : 'model/gltf-binary' }));
+	})();
+	f.url.catch(() => files.delete(url)); // the next visit tries again
+	files.set(url, f);
+	return f;
+}
+// the 3D viewer, @google/model-viewer 4.4.0, Apache 2.0. A megabyte: the page does not wait for it
+const library = bring('viewer/model-viewer.min.js', 1069272),
+	ready = library.url.then(url => import(url));
+ready.catch(() => {}); // whoever waits for it says so
+
+// a ring and a number in `place`, from the bytes of the model and, the first time, of the viewer. Returns what takes it away
+function count(place, m) {
+	const C = 'M34 6H66L94 34V66L66 94H34L6 66V34Z';
+	place.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${C}"/><path d="${C}" pathLength="100" stroke-dashoffset="100"/></svg><span></span>`;
+	place.classList.remove('done');
+	watching.delete(place.draw); // another model had the ring
+	const wait = [library, bring(m.files['model.glb'], m.bytes)].filter(f => f.got < f.size),
+		had = wait.map(f => f.got),
+		all = wait.reduce((sum, f, i) => sum + f.size - had[i], 0) || 1;
+	const draw = (place.draw = () => {
+		const n = wait.length ? Math.min(99, Math.floor((100 * wait.reduce((sum, f, i) => sum + f.got - had[i], 0)) / all)) : 99; // the last one when it stands there
+		place.lastChild.textContent = `${n}%`;
+		place.querySelector('path:last-child').setAttribute('stroke-dashoffset', 100 - n);
+		place.setAttribute('aria-valuenow', n);
+	});
+	watching.add(draw);
+	draw();
+	return () => place.draw === draw && (watching.delete(draw), place.classList.add('done'));
+}
+
 let models = [], viewer, opening, current, light = 'day', dimming;
 
-function view(m, more = {}) {
+function view(m, src, more = {}) {
 	const v = make('model-viewer', {});
 	const on = {
-		src: m.files['model.glb'], alt: m.title, 'camera-controls': '', 'touch-action': 'pan-y', 'interaction-prompt': 'none', 'auto-rotate-delay': 0,
+		src, alt: m.title, 'camera-controls': '', 'touch-action': 'pan-y', 'interaction-prompt': 'none', 'auto-rotate-delay': 0,
 		'environment-image': 'web/day.hdr', exposure: EXPOSURE.day, 'shadow-intensity': 0.9, 'shadow-softness': 0.8,
 		// framed by its first pose: what moves needs room to open
 		'camera-orbit': `30deg 73deg ${m.seconds ? 135 : 112}%`, 'max-camera-orbit': 'auto auto 220%', ...more
 	}; // prettier-ignore
 	for (const [k, x] of Object.entries(on)) v.setAttribute(k, x);
+	v.dataset.id = m.id;
 	return v;
 }
 // there and back, so that a door closes again instead of jumping shut
@@ -76,7 +121,7 @@ function swap() {
 		if (opening?.loaded && !still) run(opening);
 		return;
 	}
-	opening?.pause();
+	if (opening?.loaded) opening.pause();
 	$('#title').textContent = m.title;
 	$('#text').textContent = m.description;
 	const facts = { Size: [m.size_m.width, m.size_m.depth, m.size_m.height].map(metres).join(' × '), Triangles: m.triangles.toLocaleString('en'), File: `${Math.round(m.bytes / 1024)} KB` };
@@ -88,19 +133,32 @@ function swap() {
 	$('#get').download = `${m.id}.glb`;
 	$('#folder').href = `https://github.com/LordVersA/shab-models/tree/main/models/${m.id}`;
 
-	viewer = view(m, { 'environment-image': `web/${light}.hdr`, exposure: EXPOSURE[light] });
-	const v = viewer;
-	v.addEventListener('error', e => e.detail.type === 'loadfailure' && ($('#text').textContent = 'The 3D view could not load. You can still download the model.'));
 	$('#motion').hidden = !m.seconds;
 	press('#turn', !m.seconds && !still);
-	v.autoRotate = !m.seconds && !still;
 	press('#play', !still);
 	$('#time').max = m.seconds;
 	clock(0);
-	v.addEventListener('load', () => m.seconds && (still ? v.pause() : run(v)));
-	$('#view').replaceChildren(v);
 	if (!box.open) box.showModal();
 	box.scrollTop = 0;
+
+	const arrived = count($('#loading'), m);
+	const failed = () => {
+		if (current !== m) return;
+		arrived();
+		$('#text').textContent = 'The 3D view could not load. Reload the page to try again, or download the model.';
+	};
+	const model = bring(m.files['model.glb'], m.bytes).url;
+	ready.then(() => model).then(src => {
+		if (current !== m) return; // gone on to another while it came
+		const v = (viewer = view(m, src, { 'environment-image': `web/${light}.hdr`, exposure: EXPOSURE[light] }));
+		v.addEventListener('error', e => e.detail.type === 'loadfailure' && failed());
+		v.addEventListener('load', () => {
+			arrived();
+			if (m.seconds) still ? v.pause() : run(v);
+		});
+		v.autoRotate = pressed('#turn');
+		$('#view').replaceChildren(v);
+	}).catch(failed);
 }
 const leave = () => (history.pushState(null, '', location.pathname + location.search), show());
 $('#close').onclick = leave;
@@ -115,11 +173,13 @@ addEventListener('hashchange', show);
 addEventListener('popstate', show);
 
 /* the tools */
-const press = (id, on) => $(id).setAttribute('aria-pressed', on);
+const press = (id, on) => $(id).setAttribute('aria-pressed', on),
+	pressed = id => $(id).getAttribute('aria-pressed') === 'true';
 $('#light').onclick = () => {
 	light = light === 'day' ? 'night' : 'day';
 	box.dataset.light = light;
 	press('#light', light === 'night');
+	if (!viewer) return; // it will come in this light
 	const v = viewer, from = v.exposure, start = performance.now(), T = still ? 1 : 420;
 	cancelAnimationFrame(dimming);
 	// down to dusk, change the sky, and up again
@@ -141,9 +201,13 @@ $('#light').onclick = () => {
 	};
 	dimming = requestAnimationFrame(dusk);
 };
-$('#turn').onclick = () => press('#turn', (viewer.autoRotate = !viewer.autoRotate));
+$('#turn').onclick = () => {
+	press('#turn', !pressed('#turn'));
+	if (viewer) viewer.autoRotate = pressed('#turn');
+};
 let nudge = 0;
 $('#centre').onclick = () => {
+	if (!viewer) return;
 	viewer.resetTurntableRotation();
 	viewer.cameraTarget = 'auto auto auto';
 	viewer.fieldOfView = 'auto';
@@ -152,12 +216,12 @@ $('#centre').onclick = () => {
 };
 const clock = t => ($('#time').value = t, $('#time').style.setProperty('--done', `${(100 * t) / ($('#time').max || 1)}%`));
 $('#play').onclick = () => {
-	if (!viewer.loaded) return;
+	if (!viewer?.loaded) return;
 	viewer.paused ? run(viewer) : viewer.pause();
 	press('#play', !viewer.paused);
 };
 $('#time').oninput = e => {
-	if (!viewer.loaded) return;
+	if (!viewer?.loaded) return;
 	viewer.pause();
 	press('#play', false);
 	const t = +e.target.value;
@@ -177,26 +241,27 @@ try {
 	models = (await answer.json()).models.sort((a, b) => a.status.localeCompare(b.status));
 	for (const m of models) {
 		m.words = plain([m.id, m.title, m.description, m.category, ...m.tags].join(' '));
-		m.tile = $('#tile').content.cloneNode(true).firstElementChild;
-		m.tile.classList.add(...(m.status === 'approved' ? ['col-span-2', 'lg:col-span-5'] : ['md:col-span-2', 'lg:col-span-3']));
-		m.tile.href = `model/${m.id}/`; // a page of its own, for search engines and new tabs
+		m.tile = document.querySelector(`.tile[data-id="${m.id}"]`);
 		m.tile.onclick = e => {
 			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 			e.preventDefault();
 			location.hash = m.id;
 		};
-		m.tile.querySelector('img').src = m.files['hero.jpg'];
-		m.tile.querySelector('b').textContent = m.title;
-		m.tile.querySelector('small').textContent = m.seconds ? `Moves, ${+m.seconds.toFixed(1)} seconds` : 'Stands still';
 	}
-	$('#grid').replaceChildren(...models.map(m => m.tile));
 	$('#q').value = new URLSearchParams(location.search).get('q') || '';
 	list();
 	const door = models.find(m => m.id === 'old_door') || models[0];
-	opening = view(door, { 'camera-orbit': '-28deg 80deg 112%', 'disable-zoom': '' });
-	opening.addEventListener('load', () => !still && !current && run(opening));
-	$('#opening').append(opening);
 	show();
+	const ring = make('div', { className: 'loading' }), arrived = count(ring, door);
+	$('#opening').append(ring);
+	ready.then(() => bring(door.files['model.glb'], door.bytes).url).then(src => {
+		opening = view(door, src, { 'camera-orbit': '-28deg 80deg 112%', 'disable-zoom': '' });
+		opening.addEventListener('load', () => {
+			arrived();
+			if (!still && !current) run(opening);
+		});
+		$('#opening').prepend(opening);
+	}).catch(arrived);
 } catch (e) {
 	console.error(e);
 	$('#note').textContent = '';

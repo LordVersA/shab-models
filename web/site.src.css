@@ -18,6 +18,10 @@
 	--color-night: #152334;
 	--ease-settle: cubic-bezier(.2, 1.4, .4, 1);
 }
+/* side by side: a big screen, or a phone on its side (short) */
+@custom-variant wide (@media (width >= 1024px) or ((orientation: landscape) and (height < 520px)));
+@custom-variant max-wide (@media not ((width >= 1024px) or ((orientation: landscape) and (height < 520px))));
+@custom-variant short (@media (orientation: landscape) and (height < 520px));
 @custom-variant night (&:where([data-light="night"], [data-light="night"] *));
 
 /* every corner is cut, like the wood of the models; a browser without corner-shape rounds it */
@@ -50,20 +54,23 @@
 	.two { @apply grid; > * { grid-area: 1 / 1; transition: opacity .25s, scale .35s var(--ease-settle), rotate .45s var(--ease-settle); } }
 	[aria-pressed="false"] .two > :last-child, [aria-pressed="true"] .two > :first-child { opacity: 0; scale: .3; rotate: -90deg; }
 
-	.tile { @apply block w-full text-start; }
-	.tile .case { --cut: 22px; @apply cut overflow-hidden bg-chalk; transition: translate .35s var(--ease-settle), box-shadow .35s var(--ease-settle); box-shadow: 0 6px 0 var(--color-deep); }
-	.tile img { transition: scale .6s var(--ease-settle); }
+	.tile { @apply flex; }
+	.tile .plinth { @apply relative flex-1 bg-teal px-3 py-2.5 text-chalk sm:px-4 sm:py-3; }
+	.tile b { @apply block leading-tight font-semibold sm:text-lg; }
+	.tile small { @apply block pt-0.5 text-sm text-paper; }
+	.tile .case { --cut: 22px; @apply cut flex w-full flex-col overflow-hidden bg-paper max-sm:[--cut:14px]; transition: translate .35s var(--ease-settle), box-shadow .35s var(--ease-settle); box-shadow: 0 6px 0 var(--color-deep); }
+	.tile img { @apply block h-auto w-full; transition: scale .6s var(--ease-settle); }
 	.tile:hover .case { translate: 0 -5px; box-shadow: 0 11px 0 var(--color-deep); }
 	.tile:hover img { scale: 1.06; }
 	.tile:active .case { translate: 0 6px; box-shadow: 0 0 0 var(--color-deep); transition-duration: .06s; }
 
 	/* the display case: a sun that sets behind the model and a moon that takes its place */
-	#stage { --cut: 34px; @apply cut relative isolate overflow-hidden; background: radial-gradient(120% 90% at 68% 22%, #f5edd8, #d9d2c1 48%, #b3ab99); }
+	#stage { --cut: 34px; @apply wide:cut relative isolate overflow-hidden; background: radial-gradient(120% 90% at 68% 22%, #f5edd8, #d9d2c1 48%, #b3ab99); }
 	#stage::before { content: ""; @apply absolute inset-0 -z-10; background: radial-gradient(110% 90% at 26% 20%, #3f6287, #1c3149 46%, #0b1522); opacity: 0; transition: opacity .9s; }
 	[data-light="night"] #stage::before { opacity: 1; }
 	.sun, .moon { @apply absolute -z-10 rounded-full; width: clamp(90px, 15vw, 190px); aspect-ratio: 1; transition: translate 1s cubic-bezier(.5, 0, .2, 1), opacity .7s; }
-	.sun { top: 8%; right: 12%; background: #fff6da; box-shadow: 0 0 90px 30px #fff0c4; }
-	.moon { top: 8%; left: 12%; background: #dfe8f2; box-shadow: 0 0 80px 10px #7f9fc455; mask: radial-gradient(circle at 72% 34%, #0000 46%, #000 47.5%); translate: -30% 420%; opacity: 0; }
+	.sun { top: 14%; right: 12%; background: #fff6da; box-shadow: 0 0 90px 30px #fff0c4; }
+	.moon { top: 14%; left: 12%; background: #dfe8f2; box-shadow: 0 0 80px 10px #7f9fc455; mask: radial-gradient(circle at 72% 34%, #0000 46%, #000 47.5%); translate: -30% 420%; opacity: 0; }
 	[data-light="night"] .sun { translate: 40% 420%; opacity: 0; }
 	[data-light="night"] .moon { translate: 0 0; opacity: 1; }
 
@@ -75,7 +82,13 @@
 		&::-moz-range-thumb { width: 18px; height: 26px; border: 0; border-radius: 6px; background: var(--color-brass); }
 		&:active::-webkit-slider-thumb { scale: 1.2; }
 	}
-	model-viewer { @apply block size-full bg-transparent; --poster-color: transparent; --progress-bar-color: var(--color-brass); }
+	/* how much has arrived, in numbers, with a ring of the same cut shape that fills */
+	.loading { @apply pointer-events-none absolute inset-x-0 top-0 grid place-items-center text-3xl font-bold tabular-nums; transition: opacity .35s, scale .35s; > * { grid-area: 1 / 1; } }
+	.loading.done { opacity: 0; scale: 1.15; visibility: hidden; transition: opacity .35s, scale .35s, visibility 0s .35s; }
+	.loading svg { width: 132px; fill: none; stroke: currentColor; stroke-width: 7; path:first-child { opacity: .16; } path:last-child { stroke: var(--color-brass); stroke-dasharray: 100; transition: stroke-dashoffset .25s linear; } }
+	#stage .loading { z-index: 1; }
+
+	model-viewer { --progress-bar-height: 0px; @apply block size-full bg-transparent; --poster-color: transparent; --progress-bar-color: var(--color-brass); }
 	dialog::backdrop { background: none; }
 }
 @keyframes turn { to { transform: rotate(360deg); } }
