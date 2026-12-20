@@ -1,7 +1,7 @@
 """The library's one tool. Python 3 only; `add` also needs Blender, ffmpeg and a checkout of shab-modeling.
 
 python3 tools/library.py add <id> <build folder of ./make.sh>   [--toolkit ../shab-modeling]
-python3 tools/library.py index      rewrites index.json and the gallery in README.md
+python3 tools/library.py index      rewrites what is made from the cards: index.json, llms.txt, sitemap.xml, a page per model, the gallery
 python3 tools/library.py check      every rule of RULES.md
 """
 import hashlib
@@ -11,11 +11,17 @@ import shutil
 import struct
 import subprocess
 import sys
+from html import escape
 from pathlib import Path
+from string import Template
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT/'models'
 BASE = 'https://raw.githubusercontent.com/LordVersA/shab-models/main/'
+SITE = 'https://lordversa.github.io/shab-models/'
+TOOLKIT = 'https://github.com/LordVersA/shab-modeling'
+ABOUT = ('Shab Models is a free library of 3D models with their motion, ready to download as GLB. '
+         'Each one is built from code with Shab Modeling, an open toolkit for Blender that shapes, animates and checks every model.')
 FILES = ('model.glb', 'model.json', 'recipe.py', 'hero.jpg', 'looks.jpg', 'form.jpg', 'motion.mp4')
 OPTIONAL = ('brief.md',)
 CATEGORIES = ('architecture', 'character', 'container', 'furniture', 'room', 'street')
@@ -75,17 +81,101 @@ def index_text():
     return json.dumps({'version': 1, 'base': BASE, 'models': models}, indent=1, ensure_ascii=False)+'\n'
 
 
+def between(text, mark, new):
+    """The text with everything between its two marks replaced."""
+    before, _, after = text.split(mark)
+    return before+mark+new+mark+after
+
+
 def readme_text():
-    cells = [f'<a href="models/{m["id"]}"><img src="models/{m["id"]}/hero.jpg" width="260" alt="{m["title"]}"></a><br>**[{m["title"]}](models/{m["id"]})**<br>'
-             f'`{m["id"]}` · {m["triangles"]:,} triangles · {"moves, %g s" % m["seconds"] if m["seconds"] else "still"}' for m in rows()]
+    cells = [f'<a href="{SITE}#{m["id"]}"><img src="models/{m["id"]}/hero.jpg" width="260" alt="{m["title"]}, free 3D model"></a><br>**[{m["title"]}](models/{m["id"]})**<br>'
+             f'`{m["id"]}`, {m["triangles"]:,} triangles, {"moves %g s" % round(m["seconds"], 1) if m["seconds"] else "still"}' for m in rows()]
     lines = ['| | | |', '|:-:|:-:|:-:|'] + ['| '+' | '.join((cells[i:i+3]+['', ''])[:3])+' |' for i in range(0, len(cells), 3)]
-    before, _, after = (ROOT/'README.md').read_text().split(MARK)
-    return before+MARK+'\n\n'+'\n'.join(lines)+'\n\n'+MARK+after
+    return between((ROOT/'README.md').read_text(), MARK, '\n\n'+'\n'.join(lines)+'\n\n')
+
+
+def size_text(m):
+    return ' x '.join(f'{m["size_m"][k]:g}' for k in ('width', 'depth', 'height'))+' m'
+
+
+def schema(m):
+    """The model in the words of schema.org."""
+    home = f'{SITE}models/{m["id"]}/'
+    return {'@type': '3DModel', '@id': f'{SITE}model/{m["id"]}/', 'url': f'{SITE}model/{m["id"]}/', 'name': m['title'], 'description': m['description'],
+            'image': home+'hero.jpg', 'keywords': ', '.join(m['tags']), 'license': 'https://opensource.org/license/mit', 'isAccessibleForFree': True,
+            'creator': {'@type': 'Person', 'name': m['author'], 'url': 'https://github.com/LordVersA'},
+            'encoding': {'@type': 'MediaObject', 'contentUrl': home+'model.glb', 'encodingFormat': 'model/gltf-binary', 'contentSize': f'{m["bytes"]} B', 'sha256': m['sha256']}}
+
+
+def script(data):
+    return json.dumps({'@context': 'https://schema.org', **data}, ensure_ascii=False).replace('<', '\\u003c')
+
+
+def page_text(m):
+    facts = {'Size': size_text(m), 'Triangles': f'{m["triangles"]:,}', 'Motion': f'{m["seconds"]:g} s' if m['seconds'] else 'None',
+             'Format': f'GLB, {round(m["bytes"]/1024)} KB', 'License': m['license']}
+    if m['grips']:
+        facts['Grips'] = ', '.join(m['grips'])
+    if m['status'] == 'demo':
+        facts['Status'] = 'Demo, made to test the toolkit'
+    return Template((ROOT/'web/model.html').read_text()).substitute(
+        id=m['id'], title=escape(m['title']), description=escape(m['description']), tags=escape(', '.join(m['tags'])), page=f'{SITE}model/{m["id"]}/',
+        card=f'{SITE}models/{m["id"]}/model.json', image=f'{SITE}models/{m["id"]}/hero.jpg', data=script(schema(m)),
+        facts=''.join(f'<dt class="opacity-70">{k}</dt><dd class="font-semibold">{escape(v)}</dd>' for k, v in facts.items()))
+
+
+def home_text():
+    links = ''.join(f'<a class="col-span-2 lg:col-span-5" href="model/{m["id"]}/"><b>{escape(m["title"])}</b> {escape(m["description"])}</a>' for m in rows())
+    data = {'@type': 'CollectionPage', 'name': 'Shab Models', 'url': SITE, 'description': ABOUT, 'license': 'https://opensource.org/license/mit',
+            'isBasedOn': {'@type': 'SoftwareSourceCode', 'name': 'Shab Modeling', 'codeRepository': TOOLKIT, 'programmingLanguage': 'Python'},
+            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': schema(m)} for i, m in enumerate(rows(), 1)]}}
+    text = between((ROOT/'index.html').read_text(), '<!-- models -->', links)
+    return between(text, '<!-- data -->', f'<script type="application/ld+json">{script(data)}</script>')
+
+
+def llms_text():
+    models = '\n'.join(f'- [{m["title"]}]({SITE}model/{m["id"]}/): {m["description"]} {size_text(m)}, {m["triangles"]:,} triangles. GLB: {SITE}models/{m["id"]}/model.glb' for m in rows())
+    return f"""# Shab Models
+
+> {ABOUT}
+
+To find a model, read index.json: one entry per model with id, title, description, category, tags, size_m (metres), triangles, seconds (length of its motion, 0 for none), moving (parts that move), grips (empties where a hand goes), repaintable (materials that can be recoloured), sha256 and files. Put `base` before a path in `files` to download it. No key and no sign-in are needed. The license is MIT.
+
+The models are in metres, stand on the floor at 0, face +Z, and need no other files.
+
+## Search
+
+- [index.json]({BASE}index.json): every model in one file
+- [Web page]({SITE}): search and 3D view. {SITE}?q=curtain opens a search, {SITE}#old_door opens one model
+
+## Models
+
+{models}
+
+## Make new ones
+
+- [Shab Modeling]({TOOLKIT}): the open Blender Python toolkit that builds, animates and checks these models
+- [Rules for every model](https://github.com/LordVersA/shab-models/blob/main/RULES.md): what each folder holds and how to add one
+"""
+
+
+def sitemap_text():
+    pages = [SITE]+[f'{SITE}model/{m["id"]}/' for m in rows()]
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{p}</loc></url>\n' for p in pages)+'</urlset>\n'
+
+
+def made():
+    """Every file this tool writes from the cards: path and text."""
+    return {'index.json': index_text(), 'README.md': readme_text(), 'index.html': home_text(), 'llms.txt': llms_text(), 'sitemap.xml': sitemap_text(),
+            **{f'model/{m["id"]}/index.html': page_text(m) for m in rows()}}
 
 
 def index():
-    (ROOT/'index.json').write_text(index_text())
-    (ROOT/'README.md').write_text(readme_text())
+    files = made()
+    shutil.rmtree(ROOT/'model', ignore_errors=True)
+    for path, text in files.items():
+        (ROOT/path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT/path).write_text(text)
 
 
 def add(name, build, toolkit):
@@ -165,8 +255,11 @@ def faults():
 
 def check():
     bad = list(faults())
-    if not bad and ((ROOT/'index.json').read_text() != index_text() or (ROOT/'README.md').read_text() != readme_text()):
-        bad = ['index.json or the gallery is old: python3 tools/library.py index']
+    if not bad:
+        files = made()
+        old = [p for p, text in files.items() if not (ROOT/p).exists() or (ROOT/p).read_text() != text]
+        old += [str(p.relative_to(ROOT)) for p in (ROOT/'model').glob('*/*') if str(p.relative_to(ROOT)) not in files]
+        bad = [f'old, run python3 tools/library.py index: {p}' for p in old]
     if bad:
         sys.exit('\n'.join(bad))
     print(f'{len(rows())} models, all rules hold')

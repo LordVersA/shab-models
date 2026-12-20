@@ -2,6 +2,7 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
 @source "./app.js";
+@source "./model.html";
 
 @font-face { font-family: Gabarito; src: url(fonts/gabarito-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 

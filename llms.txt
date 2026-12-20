@@ -1,0 +1,28 @@
+# Shab Models
+
+> Shab Models is a free library of 3D models with their motion, ready to download as GLB. Each one is built from code with Shab Modeling, an open toolkit for Blender that shapes, animates and checks every model.
+
+To find a model, read index.json: one entry per model with id, title, description, category, tags, size_m (metres), triangles, seconds (length of its motion, 0 for none), moving (parts that move), grips (empties where a hand goes), repaintable (materials that can be recoloured), sha256 and files. Put `base` before a path in `files` to download it. No key and no sign-in are needed. The license is MIT.
+
+The models are in metres, stand on the floor at 0, face +Z, and need no other files.
+
+## Search
+
+- [index.json](https://raw.githubusercontent.com/LordVersA/shab-models/main/index.json): every model in one file
+- [Web page](https://lordversa.github.io/shab-models/): search and 3D view. https://lordversa.github.io/shab-models/?q=curtain opens a search, https://lordversa.github.io/shab-models/#old_door opens one model
+
+## Models
+
+- [Three kitchen canisters](https://lordversa.github.io/shab-models/model/canisters/): Three round storage jars with flat lids, each a little taller than the one before it. All their colours are baked into one shared texture. 0.526 x 0.146 x 0.276 m, 2,280 triangles. GLB: https://lordversa.github.io/shab-models/models/canisters/model.glb
+- [Small corner shop](https://lordversa.github.io/shab-models/model/corner_shop/): A small shop with a striped awning, steps and railings, with a chest of drawers and a four-wheeled cart outside. The shop door opens, a drawer slides out and the cart wheels steer and roll. 7.249 x 3.943 x 4.068 m, 8,872 triangles. GLB: https://lordversa.github.io/shab-models/models/corner_shop/model.glb
+- [Cupboard with a curtain](https://lordversa.github.io/shab-models/model/curtain_cupboard/): A low kitchen cupboard from an old house, full of jars. The plank door opens by its ring, its wind stirs the curtain, then the curtain is drawn aside. 1.4 x 0.544 x 1.17 m, 8,284 triangles. GLB: https://lordversa.github.io/shab-models/models/curtain_cupboard/model.glb
+- [Empty room with a window](https://lordversa.github.io/shab-models/model/empty_room/): A quiet empty room, open at the front and right: a window with two curtains in a light breeze, a simple wooden table in the middle and a glass of water on it. Table and glass are separate nodes. 3.76 x 3.36 x 2.77 m, 11,552 triangles. GLB: https://lordversa.github.io/shab-models/models/empty_room/model.glb
+- [Old courtyard street door](https://lordversa.github.io/shab-models/model/old_door/): The two-leaf plank door of an old courtyard house in Yazd, with iron studs and two brass knockers, a ring and a bar. The right leaf swings inward and the knockers swing on their pins. 1.53 x 0.364 x 2.373 m, 6,256 triangles. GLB: https://lordversa.github.io/shab-models/models/old_door/model.glb
+- [Block-headed puppet](https://lordversa.github.io/shab-models/model/puppet/): A simple puppet with a block head and a soft round body. The body bends on three bones while the face blinks and smiles with shape keys. 0.66 x 0.54 x 1.095 m, 924 triangles. GLB: https://lordversa.github.io/shab-models/models/puppet/model.glb
+- [Glazed tea caddy](https://lordversa.github.io/shab-models/model/tea_caddy/): A small round tea jar with a teal glaze, two brass bands and a patterned lid. The cap is a separate node and can be lifted off. 0.154 x 0.154 x 0.21 m, 1,340 triangles. GLB: https://lordversa.github.io/shab-models/models/tea_caddy/model.glb
+- [Travel chest](https://lordversa.github.io/shab-models/model/travel_chest/): A teal enamel travel chest with leather straps and brass fittings. The lid opens on its back hinge and closes again; an empty marks the inside. 0.84 x 0.553 x 0.497 m, 3,140 triangles. GLB: https://lordversa.github.io/shab-models/models/travel_chest/model.glb
+
+## Make new ones
+
+- [Shab Modeling](https://github.com/LordVersA/shab-modeling): the open Blender Python toolkit that builds, animates and checks these models
+- [Rules for every model](https://github.com/LordVersA/shab-models/blob/main/RULES.md): what each folder holds and how to add one

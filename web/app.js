@@ -70,7 +70,7 @@ function swap() {
 	current = m;
 	viewer?.remove();
 	viewer = null;
-	document.title = m ? `${m.title}, Shab Models` : 'Shab Models';
+	document.title = m ? `${m.title}, Shab Models` : document.querySelector('meta[property="og:title"]').content;
 	if (!m) {
 		box.close();
 		if (opening?.loaded && !still) run(opening);
@@ -179,12 +179,17 @@ try {
 		m.words = plain([m.id, m.title, m.description, m.category, ...m.tags].join(' '));
 		m.tile = $('#tile').content.cloneNode(true).firstElementChild;
 		m.tile.classList.add(...(m.status === 'approved' ? ['col-span-2', 'lg:col-span-5'] : ['md:col-span-2', 'lg:col-span-3']));
-		m.tile.onclick = () => (location.hash = m.id);
+		m.tile.href = `model/${m.id}/`; // a page of its own, for search engines and new tabs
+		m.tile.onclick = e => {
+			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+			e.preventDefault();
+			location.hash = m.id;
+		};
 		m.tile.querySelector('img').src = m.files['hero.jpg'];
 		m.tile.querySelector('b').textContent = m.title;
 		m.tile.querySelector('small').textContent = m.seconds ? `Moves, ${+m.seconds.toFixed(1)} seconds` : 'Stands still';
 	}
-	$('#grid').append(...models.map(m => m.tile));
+	$('#grid').replaceChildren(...models.map(m => m.tile));
 	$('#q').value = new URLSearchParams(location.search).get('q') || '';
 	list();
 	const door = models.find(m => m.id === 'old_door') || models[0];
