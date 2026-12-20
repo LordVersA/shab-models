@@ -103,7 +103,7 @@
 		$('#folder').href = `https://github.com/LordVersA/shab-models/tree/main/models/${m.id}`;
 		viewer = make('model-viewer', {});
 		// framed by its first pose: what moves needs room to open
-		const on = { src: m.files['model.glb'], alt: m.title, 'camera-controls': '', 'camera-orbit': `30deg 73deg ${m.seconds ? 140 : 105}%`, 'shadow-intensity': '0.8', 'interaction-prompt': 'none' };
+		const on = { src: m.files['model.glb'], alt: m.title, 'camera-controls': '', 'camera-orbit': `30deg 73deg ${m.seconds ? 150 : 105}%`, 'max-camera-orbit': 'auto auto 200%', 'shadow-intensity': '0.8', 'interaction-prompt': 'none' };
 		if (!still) on[m.seconds ? 'autoplay' : 'auto-rotate'] = '';
 		for (const [k, v] of Object.entries(on)) viewer.setAttribute(k, v);
 		viewer.addEventListener('error', failed);
