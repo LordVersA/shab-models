@@ -3,153 +3,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shab-models</title>
-<meta name="description" content="Ready 3D models with motion. Search, turn them round, download the GLB.">
+<meta name="description" content="3D props that open, swing and sway. Search, turn them round by day or night, download the GLB.">
+<meta name="theme-color" content="#174543">
 <meta property="og:image" content="https://lordversa.github.io/shab-models/models/old_door/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1l6 3.5v7L8 15l-6-3.5v-7z' fill='%23256461'/></svg>">
-<style>
-	:root { --paper: #d7d3c8; --ink: #26302f; --soft: #5b625e; --teal: #256461; color-scheme: light; }
-	* { box-sizing: border-box; }
-	[hidden] { display: none !important; }
-	body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-	a { color: var(--teal); }
-	:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-	header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 24px clamp(16px, 4vw, 48px); }
-	h1 { font-size: 20px; margin: 0; }
-	#q { flex: 1 1 240px; max-width: 460px; font: inherit; color: inherit; padding: 10px 16px; border: 1px solid #9b978d; border-radius: 8px; background: #e6e2da; }
-	#q::placeholder { color: var(--soft); opacity: 1; }
-	header a { margin-inline-start: auto; }
-	main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px; padding: 0 clamp(16px, 4vw, 48px) 48px; }
-	.card { font: inherit; color: inherit; text-align: start; background: none; border: 0; padding: 0; cursor: pointer; }
-	.card img { display: block; width: 100%; height: auto; transition: transform .25s; }
-	.card:hover img { transform: scale(1.03); }
-	.card b, .card span { display: block; }
-	.card span, .soft { color: var(--soft); font-size: 14px; }
-	#note { padding: 0 clamp(16px, 4vw, 48px); }
-	dialog { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: var(--paper); color: inherit; }
-	dialog[open] { display: grid; grid-template-columns: 1fr 340px; }
-	#stage { position: relative; min-width: 0; min-height: 0; }
-	model-viewer { width: 100%; height: 100%; background: var(--paper); --poster-color: var(--paper); }
-	#info { padding: 72px 28px 28px; overflow: auto; }
-	#info h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
-	dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 20px 0; font-size: 14px; }
-	dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
-	.button { font: inherit; display: inline-block; padding: 9px 16px; border: 1px solid var(--teal); border-radius: 8px; background: none; color: var(--teal); text-decoration: none; cursor: pointer; }
-	.main { background: var(--teal); color: #fff; }
-	#close { position: fixed; top: 16px; right: 20px; z-index: 1; background: var(--paper); }
-	#play { position: absolute; left: 20px; bottom: 20px; background: var(--paper); }
-	@media (max-width: 760px) {
-		dialog[open] { grid-template: 58% 1fr / 1fr; }
-		#info { padding: 20px 20px 28px; }
-	}
-	@media (prefers-reduced-motion: reduce) { .card img { transition: none; } }
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 1h6l4 4v6l-4 4H5l-4-4V5z' fill='%23174543'/><path d='M10.5 10.6A4 4 0 1 1 7.3 4a3.4 3.4 0 0 0 3.2 6.6z' fill='%23d9a94e'/></svg>">
+<link rel="preload" href="web/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/site.css">
+<script type="module" src="web/app.js"></script>
 
-<header>
-	<h1>shab-models</h1>
-	<input id="q" type="search" dir="auto" aria-label="Search the models" placeholder="Search: door, curtain, میز …">
-	<a href="https://github.com/LordVersA/shab-models">GitHub</a>
+<header class="overflow-hidden bg-[radial-gradient(60%_75%_at_75%_45%,#3a827c,#205755_55%,#174543)] text-chalk">
+	<div class="relative mx-auto grid max-w-[1400px] gap-x-8 px-5 pb-20 sm:px-10 lg:min-h-[min(82vh,760px)] lg:grid-cols-[1.1fr_1fr]">
+		<div class="flex flex-col">
+			<div class="flex items-center justify-between py-6 text-xl font-bold">
+				<span>shab-models</span>
+				<a href="https://github.com/LordVersA/shab-models" class="block-button text-base lg:absolute lg:end-10">GitHub</a>
+			</div>
+			<div class="my-auto pt-6 lg:pb-10">
+				<h1 class="max-w-[11ch] text-[clamp(3rem,7vw,6.6rem)] leading-[.92] font-bold tracking-[-.025em] text-balance">3D props that open, swing and sway</h1>
+				<p class="mt-6 max-w-[42ch] text-lg leading-relaxed text-paper sm:text-xl">Turn one round by day or by night, play its motion, and take it home as a single GLB file.</p>
+			</div>
+		</div>
+		<div id="opening" class="h-[46vh] min-h-72 lg:h-auto"></div>
+	</div>
 </header>
-<p id="note" class="soft" role="status">Loading…</p>
-<main></main>
 
-<dialog aria-labelledby="title">
-	<button id="close" class="button">Close</button>
-	<div id="stage"><button id="play" class="button">Pause</button></div>
-	<section id="info">
-		<h2 id="title"></h2>
-		<p id="text"></p>
-		<dl></dl>
-		<p><a id="get" class="button main" download>Download GLB</a></p>
-		<p class="soft"><a id="folder">All files</a> · MIT license</p>
-	</section>
+<main class="mx-auto max-w-[1400px] px-5 pb-24 sm:px-10">
+	<div id="search" class="sticky top-4 z-10 -mt-9 scroll-mt-4">
+		<label class="cut flex items-center gap-3 bg-chalk px-5 text-lg shadow-[0_6px_0_#a9a495] focus-within:shadow-[0_6px_0_var(--color-brass)] sm:text-xl">
+			<svg class="size-6 shrink-0 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+			<input id="q" type="search" aria-label="Search the models" placeholder="Try door or jar" class="h-[72px] min-w-0 flex-1 bg-transparent outline-none placeholder:text-soft">
+			<span id="note" role="status" class="shrink-0 text-base text-soft">Loading</span>
+		</label>
+	</div>
+	<div id="grid" class="mt-12 grid grid-flow-dense grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-6 lg:grid-cols-15 lg:gap-x-7 lg:gap-y-11"></div>
+	<div id="none" hidden class="py-20 text-center">
+		<p id="why" class="mx-auto max-w-[36ch] text-2xl font-semibold text-balance">Nothing here by that name. Try one simple word, like door or jar.</p>
+		<button id="all" class="block-button mt-7">Show all models</button>
+	</div>
+</main>
+
+<template id="tile">
+	<button class="tile">
+		<span class="case block">
+			<img class="block h-auto w-full" width="2048" height="2048" alt="">
+			<span class="relative block bg-teal px-4 py-3 text-chalk">
+				<b class="block text-lg leading-tight font-semibold"></b>
+				<small class="block pt-0.5 text-sm text-paper"></small>
+			</span>
+		</span>
+	</button>
+</template>
+
+<dialog id="box" aria-labelledby="title" data-light="day" class="m-0 h-dvh max-h-none w-screen max-w-none overflow-auto bg-paper text-ink transition-colors duration-700 night:bg-[#0e1926] night:text-[#e9edf2] lg:overflow-hidden">
+	<div class="grid gap-x-9 p-4 sm:p-6 lg:h-full lg:grid-cols-[1fr_350px]">
+		<div id="stage" class="h-[62dvh] lg:h-full">
+			<i class="sun"></i><i class="moon"></i>
+			<div id="view" class="absolute inset-0 bottom-20"></div>
+			<div role="toolbar" aria-label="View" class="absolute inset-x-3 bottom-4 flex items-center justify-center gap-2.5 sm:inset-x-6 sm:gap-3">
+				<button id="light" class="block-button" aria-pressed="false" aria-label="Night">
+					<span class="two">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" /></svg>
+						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A9 9 0 1 1 9.4 3.5a7.4 7.4 0 0 0 11.1 11.1z" /></svg>
+					</span>
+					<span class="hidden sm:inline">Night</span>
+				</button>
+				<button id="turn" class="block-button" aria-pressed="false" aria-label="Turn">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5" /></svg>
+					<span class="hidden sm:inline">Turn</span>
+				</button>
+				<button id="centre" class="block-button" aria-label="Centre">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><circle cx="12" cy="12" r="1.8" fill="currentColor" /></svg>
+					<span class="hidden sm:inline">Centre</span>
+				</button>
+				<div id="motion" class="flex min-w-0 flex-1 items-center gap-3 sm:max-w-80">
+					<button id="play" class="block-button" aria-pressed="true" aria-label="Play motion">
+						<span class="two">
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.2v15.6L20 12z" /></svg>
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.2v16H6zM13.8 4H18v16h-4.2z" /></svg>
+						</span>
+					</button>
+					<input id="time" type="range" min="0" step="0.01" value="0" aria-label="Time in the motion">
+				</div>
+			</div>
+		</div>
+		<section class="flex flex-col pt-5 lg:overflow-auto lg:px-1 lg:pt-1 lg:pb-3">
+			<div class="flex gap-2.5 max-lg:fixed max-lg:end-7 max-lg:top-7 max-lg:z-10 sm:max-lg:end-10 sm:max-lg:top-10">
+				<button id="back" class="block-button" aria-label="Previous model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+				<button id="next" class="block-button" aria-label="Next model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+				<button id="close" autofocus class="block-button lg:ms-auto">Close</button>
+			</div>
+			<h2 id="title" class="mt-2 text-4xl leading-[1.02] font-bold tracking-[-.015em] text-balance lg:mt-10 lg:text-[2.9rem]"></h2>
+			<p id="text" class="mt-4 text-lg leading-relaxed text-soft transition-colors duration-700 night:text-[#b6c2cf]"></p>
+			<dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5"></dl>
+			<div id="tags" class="mt-6 flex flex-wrap gap-2"></div>
+			<div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 pb-3 lg:mt-auto lg:pt-8">
+				<a id="get" download class="block-button strong min-h-14 px-6 text-lg">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M4 20h16" /></svg>
+					Download GLB
+				</a>
+				<a id="folder" class="font-semibold underline decoration-2 underline-offset-4 hover:decoration-brass">All files</a>
+			</div>
+		</section>
+	</div>
 </dialog>
-
-<script type="module">
-	const VIEWER = './viewer/model-viewer.min.js'; // @google/model-viewer 4.4.0, Apache 2.0
-	const $ = s => document.querySelector(s),
-		make = (tag, props) => Object.assign(document.createElement(tag), props),
-		box = $('dialog'),
-		still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	// Arabic and Persian keyboards write ی and ک differently; the half space counts as a space
-	const plain = s => s.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c_]/g, ' ');
-	const size = m => [m.size_m.width, m.size_m.depth, m.size_m.height].map(v => (v < 1 ? `${Math.round(v * 100)} cm` : `${v.toFixed(2)} m`)).join(' × ');
-	let models = [], viewer;
-
-	function list() {
-		const words = plain($('#q').value).split(/\s+/).filter(Boolean);
-		let n = 0;
-		for (const m of models) {
-			m.card.hidden = !words.every(w => m.words.includes(w));
-			n += !m.card.hidden;
-		}
-		$('#note').textContent = n ? `${n} ${n === 1 ? 'model' : 'models'}` : 'No model matches. Try one word, in English or Persian.';
-	}
-
-	function show() {
-		const m = models.find(x => x.id === location.hash.slice(1));
-		viewer?.remove();
-		viewer = null;
-		document.title = m ? `${m.title} · shab-models` : 'shab-models';
-		if (!m) return box.close();
-		$('#title').textContent = m.title;
-		$('#text').textContent = m.description;
-		const facts = { Size: size(m), Triangles: m.triangles.toLocaleString('en'), File: `${Math.round(m.bytes / 1024)} KB` };
-		if (m.seconds) facts.Motion = `${m.seconds} s`;
-		if (m.grips.length) facts.Grips = m.grips.join(', ');
-		if (m.status === 'demo') facts.Status = 'demo, made to test the toolkit';
-		$('dl').replaceChildren(...Object.entries(facts).flatMap(([k, v]) => [make('dt', { textContent: k }), make('dd', { textContent: v })]));
-		$('#get').href = m.files['model.glb'];
-		$('#get').download = `${m.id}.glb`;
-		$('#folder').href = `https://github.com/LordVersA/shab-models/tree/main/models/${m.id}`;
-		viewer = make('model-viewer', {});
-		// framed by its first pose: what moves needs room to open
-		const on = { src: m.files['model.glb'], alt: m.title, 'camera-controls': '', 'camera-orbit': `30deg 73deg ${m.seconds ? 150 : 105}%`, 'max-camera-orbit': 'auto auto 200%', 'shadow-intensity': '0.8', 'interaction-prompt': 'none' };
-		if (!still) on[m.seconds ? 'autoplay' : 'auto-rotate'] = '';
-		for (const [k, v] of Object.entries(on)) viewer.setAttribute(k, v);
-		viewer.addEventListener('error', failed);
-		$('#stage').prepend(viewer);
-		$('#play').hidden = !m.seconds;
-		$('#play').textContent = still ? 'Play' : 'Pause';
-		if (!box.open) box.showModal();
-		import(VIEWER).catch(failed);
-	}
-	const failed = () => ($('#text').textContent = 'The 3D view could not load. You can still download the model.');
-
-	$('#play').onclick = () => {
-		if (!viewer?.loaded) return;
-		viewer.paused ? viewer.play() : viewer.pause();
-		$('#play').textContent = viewer.paused ? 'Play' : 'Pause';
-	};
-	const leave = () => (history.pushState(null, '', location.pathname + location.search), show());
-	$('#close').onclick = leave;
-	box.oncancel = e => (e.preventDefault(), leave()); // Esc
-	addEventListener('hashchange', show);
-	addEventListener('popstate', show);
-	$('#q').oninput = () => {
-		const q = $('#q').value.trim();
-		history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
-		list();
-	};
-
-	try {
-		const answer = await fetch('index.json');
-		if (!answer.ok) throw new Error(answer.status);
-		models = (await answer.json()).models.sort((a, b) => a.status.localeCompare(b.status));
-		for (const m of models) {
-			m.words = plain([m.id, m.title, m.description, m.category, ...m.tags].join(' '));
-			m.card = make('button', { className: 'card', onclick: () => (location.hash = m.id) });
-			m.card.append(
-				make('img', { src: m.files['hero.jpg'], alt: '', loading: 'lazy', width: 2048, height: 2048 }),
-				make('b', { textContent: m.title }),
-				make('span', { textContent: m.seconds ? 'Moves' : 'Still' })
-			);
-		}
-		$('main').append(...models.map(m => m.card));
-		$('#q').value = new URLSearchParams(location.search).get('q') || '';
-		list();
-		if (location.hash) show();
-	} catch {
-		$('#note').textContent = 'The list could not load. Reload the page, or open the repository on GitHub.';
-	}
-</script>
 </html>

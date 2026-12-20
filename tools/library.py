@@ -149,8 +149,8 @@ def faults():
             yield say('needs a title and a description of 40 to 400 characters')
         if m.get('category') not in CATEGORIES:
             yield say(f'category is one of {", ".join(CATEGORIES)}')
-        if len(m.get('tags', [])) < 5 or any(t != t.lower().strip() for t in m['tags']):
-            yield say('needs five tags or more, lower case')
+        if len(m.get('tags', [])) < 5 or any(t != t.lower().strip() or not t.isascii() for t in m['tags']):
+            yield say('needs five tags or more, lower case, in English')
         if m.get('status') not in ('approved', 'demo'):
             yield say('status is approved or demo')
         if not all(m.get('size_m', {}).get(k, 0) > 0 for k in ('width', 'depth', 'height')) or not m.get('license') or not m.get('author'):

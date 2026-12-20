@@ -21,7 +21,7 @@ Written by a person:
 
 - `title`, and `description` of 40 to 400 characters: what it is, what moves, what can be held.
 - `category`: `architecture`, `character`, `container`, `furniture`, `room` or `street`.
-- `tags`: five or more, lower case, the words somebody would search for. English, and Persian too.
+- `tags`: five or more, lower case, the words somebody would search for, in English.
 - `status`: `approved` (its look was accepted for use) or `demo` (made to test the toolkit).
 
 Filled in by the tool, never by hand: `size_m`, `triangles`, `seconds`, `moving`, `grips`, `materials`, `repaintable`, `bytes`, `sha256`, `recipe`, `license`, `author`.

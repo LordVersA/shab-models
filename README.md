@@ -28,6 +28,10 @@ The models are in metres, stand on the floor at 0 and open in three.js, Blender,
 
 [`index.json`](https://raw.githubusercontent.com/LordVersA/shab-models/main/index.json) has every card in one file: title, description, tags, size, triangles, what moves, and the path of each file. Put `base` before a path to download it, and compare `sha256` with the GLB.
 
+## The web page
+
+`index.html` and `web/` read `index.json`, so a new model shows up by itself. After changing classes or `web/site.src.css`, run `npm install` once and `npm run css`. `python3 tools/light.py` makes the day and night light.
+
 ## License
 
-[MIT](LICENSE), models and recipes. The web page shows them with [model-viewer](https://modelviewer.dev), [Apache 2.0](viewer/LICENSE).
+[MIT](LICENSE), models and recipes. The web page shows them with [model-viewer](https://modelviewer.dev), [Apache 2.0](viewer/LICENSE), and is set in [Gabarito](https://github.com/naipefoundry/gabarito), [OFL 1.1](web/fonts/gabarito-LICENSE).

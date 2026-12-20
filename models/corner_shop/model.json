@@ -12,12 +12,7 @@
     "stairs",
     "drawers",
     "cart",
-    "wagon",
-    "مغازه",
-    "دکان",
-    "خیابان",
-    "گاری",
-    "پله"
+    "wagon"
   ],
   "status": "demo",
   "size_m": {

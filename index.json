@@ -15,11 +15,7 @@
     "shop",
     "shelf",
     "set of three",
-    "spice",
-    "قوطی",
-    "ظرف",
-    "ادویه",
-    "آشپزخانه"
+    "spice"
    ],
    "status": "demo",
    "size_m": {
@@ -67,12 +63,7 @@
     "stairs",
     "drawers",
     "cart",
-    "wagon",
-    "مغازه",
-    "دکان",
-    "خیابان",
-    "گاری",
-    "پله"
+    "wagon"
    ],
    "status": "demo",
    "size_m": {
@@ -148,12 +139,7 @@
     "kitchen",
     "shelf",
     "wood",
-    "old house",
-    "کمد",
-    "کابینت",
-    "پرده",
-    "آشپزخانه",
-    "شیشه"
+    "old house"
    ],
    "status": "approved",
    "size_m": {
@@ -224,12 +210,7 @@
     "water",
     "empty",
     "breeze",
-    "set",
-    "اتاق",
-    "پنجره",
-    "پرده",
-    "میز",
-    "لیوان آب"
+    "set"
    ],
    "status": "approved",
    "size_m": {
@@ -300,12 +281,7 @@
     "courtyard",
     "yazd",
     "iran",
-    "persian",
-    "در",
-    "در قدیمی",
-    "کوبه",
-    "یزد",
-    "خانه قدیمی"
+    "persian"
    ],
    "status": "approved",
    "size_m": {
@@ -366,11 +342,7 @@
     "face",
     "blink",
     "smile",
-    "rig",
-    "عروسک",
-    "شخصیت",
-    "ربات",
-    "اسباب بازی"
+    "rig"
    ],
    "status": "demo",
    "size_m": {
@@ -425,11 +397,7 @@
     "lid",
     "glaze",
     "brass",
-    "kitchen",
-    "قوطی چای",
-    "ظرف",
-    "شیشه",
-    "درپوش"
+    "kitchen"
    ],
    "status": "demo",
    "size_m": {
@@ -476,10 +444,7 @@
     "brass",
     "leather",
     "travel",
-    "storage",
-    "صندوق",
-    "چمدان",
-    "جعبه"
+    "storage"
    ],
    "status": "demo",
    "size_m": {
