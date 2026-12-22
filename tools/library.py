@@ -205,12 +205,15 @@ def add(name, build, toolkit):
     build, toolkit, home = Path(build).resolve(), Path(toolkit).resolve(), MODELS/name
     recipe = build.parent.name
     home.mkdir(parents=True, exist_ok=True)
+    ours = not (toolkit/f'examples/{recipe}.py').exists()     # the recipe lives here; only the toolkit's own examples are copied
+    if ours and (recipe != name or not (home/'recipe.py').exists()):
+        sys.exit(f'missing: {MODELS/recipe}/recipe.py, or the build is of another model')
     motion = build/'review/motion.mp4'
     for src, file in ((build/'asset.glb', 'model.glb'), (toolkit/f'examples/{recipe}.py', 'recipe.py'), (build/'review/looks.jpg', 'looks.jpg'),
                       (build/'review/form.jpg', 'form.jpg'), (toolkit/f'briefs/{recipe}.md', 'brief.md'), (motion, 'motion.mp4')):
         if src.exists():
             shutil.copyfile(src, home/file)
-        elif file not in ('brief.md', 'motion.mp4'):
+        elif file not in ('brief.md', 'motion.mp4') and not (ours and file == 'recipe.py'):
             sys.exit(f'missing: {src}')
     subprocess.run(['blender', '-b', '--factory-startup', '--python-exit-code', '1', '-P', toolkit/'hero.py', '--', home/'model.glb', home],
                    check=True, stdout=subprocess.DEVNULL)
@@ -220,7 +223,7 @@ def add(name, build, toolkit):
     surfaces = next(iter(json.loads((toolkit/'shab_modeling/styles.json').read_text()).values()))
     f = facts(home/'model.glb')
     out = {'id': name, **{k: old.get(k, [] if k == 'tags' else '') for k in WRITTEN}, 'size_m': {'width': width, 'depth': depth, 'height': height}, **f,
-           'repaintable': [m for m in f['materials'] if m in surfaces], 'recipe': f'examples/{recipe}.py', 'license': 'MIT', 'author': 'LordVersA'}
+           'repaintable': [m for m in f['materials'] if m in surfaces], 'recipe': f'models/{name}/recipe.py' if ours else f'examples/{recipe}.py', 'license': 'MIT', 'author': 'LordVersA'}
     card.write_text(json.dumps(out, indent=2, ensure_ascii=False)+'\n')
     print(f'{name}: now write {", ".join(k for k in WRITTEN if not out[k]) or "nothing"} in {card}')
 

@@ -10,7 +10,7 @@ One model, one folder: `models/<id>/`. The id has only `a-z`, `0-9` and `_`, and
 | `form.jpg` | Front, side, back, scale beside a person or a 10 cm cube, half way and at the end of its motion, outline |
 | `motion.mp4` | Its own motion, whole and close. A model that does not move turns round once |
 | `model.json` | The card that search reads. Below |
-| `recipe.py` | The shab-modeling recipe that builds it |
+| `recipe.py` | The shab-modeling recipe that builds it. This is its only home; the few examples of the toolkit itself are copied from there |
 | `brief.md` | Optional: what it is for, what moves, what is touched |
 
 No other files. No file over 10 MB. Only models we made ourselves, or whose rights are clear.
@@ -31,9 +31,10 @@ Filled in by the tool, never by hand: `size_m`, `triangles`, `seconds`, `moving`
 ## Adding one
 
 ```sh
-cd shab-modeling && ./make.sh <recipe>                                   # build, check, looks, form, motion
+# write models/<id>/recipe.py and brief.md; keep both repositories side by side
+cd shab-modeling && ./make.sh <id>                                       # build, check, looks, form, motion
 cd ../shab-models
-python3 tools/library.py add <id> ../shab-modeling/out/make/<recipe>/<time>
+python3 tools/library.py add <id> ../shab-modeling/out/make/<id>/<time>
 # write title, description, category, tags and status in models/<id>/model.json
 python3 tools/library.py index
 python3 tools/library.py check
