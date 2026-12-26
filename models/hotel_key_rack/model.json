@@ -1,0 +1,42 @@
+{
+  "id": "hotel_key_rack",
+  "title": "Hotel key rack with pigeonholes",
+  "description": "The key cabinet behind an old hotel's reception: 24 walnut pigeonholes, some with letters, each with a brass hook and a blank number plate. Nothing moves; a key can hang on a hook.",
+  "category": "furniture",
+  "tags": [
+    "key rack",
+    "key cabinet",
+    "pigeonholes",
+    "mail",
+    "letters",
+    "hotel",
+    "reception",
+    "walnut",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 1.65,
+    "depth": 0.23,
+    "height": 1.211
+  },
+  "triangles": 12180,
+  "seconds": 0,
+  "moving": [],
+  "grips": [
+    "Grip_Hook"
+  ],
+  "materials": [
+    "Brass",
+    "Letter_Paper",
+    "Walnut",
+    "Walnut_Dark"
+  ],
+  "bytes": 444200,
+  "sha256": "98b8bf0e4522a201e86f1bee117d0f3373eef108c0905615e1f1b8cbfd4f4a90",
+  "repaintable": [],
+  "recipe": "models/hotel_key_rack/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

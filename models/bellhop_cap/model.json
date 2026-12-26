@@ -1,0 +1,39 @@
+{
+  "id": "bellhop_cap",
+  "title": "Hotel porter's cap",
+  "description": "A hotel porter's round pillbox cap in wine-red cloth, with bands of gold braid, a brass button on top and one on each side. Hollow below, so it sits on a head. Nothing moves.",
+  "category": "container",
+  "tags": [
+    "cap",
+    "hat",
+    "pillbox hat",
+    "bellhop",
+    "porter",
+    "hotel",
+    "uniform",
+    "costume",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 0.202,
+    "depth": 0.232,
+    "height": 0.103
+  },
+  "triangles": 3184,
+  "seconds": 0,
+  "moving": [],
+  "grips": [],
+  "materials": [
+    "Brass",
+    "Cap_Cloth",
+    "Gold_Braid"
+  ],
+  "bytes": 114428,
+  "sha256": "c5b4934df5cec7f2f430d89a010608bd5f54922dff48c36b8bfd16fd0af234ce",
+  "repaintable": [],
+  "recipe": "models/bellhop_cap/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

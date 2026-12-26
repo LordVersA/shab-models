@@ -1,0 +1,43 @@
+{
+  "id": "hotel_room_door",
+  "title": "Hotel room door",
+  "description": "A room door from an old hotel corridor: six raised walnut panels, a brass lever handle, a blank number plate and a moulded frame. The door swings open into the room.",
+  "category": "architecture",
+  "tags": [
+    "door",
+    "panel door",
+    "hotel room",
+    "corridor",
+    "handle",
+    "walnut",
+    "brass",
+    "interior",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 1.138,
+    "depth": 0.184,
+    "height": 2.185
+  },
+  "triangles": 3216,
+  "seconds": 2,
+  "moving": [
+    "Leaf"
+  ],
+  "grips": [
+    "Grip_Lever"
+  ],
+  "materials": [
+    "Brass",
+    "Walnut",
+    "Walnut_Dark"
+  ],
+  "bytes": 138396,
+  "sha256": "5b68de257bedfef0a6f143ba4b18a3317079222cf0cd6bbbc21aa27d7f584da7",
+  "repaintable": [],
+  "recipe": "models/hotel_room_door/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

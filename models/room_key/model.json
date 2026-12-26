@@ -1,0 +1,41 @@
+{
+  "id": "room_key",
+  "title": "Hotel room key with a brass fob",
+  "description": "An old hotel room key: a steel bit key on a ring with a heavy brass fob and a red tassel. It lies flat and the fob can be held. Nothing moves.",
+  "category": "container",
+  "tags": [
+    "key",
+    "room key",
+    "key fob",
+    "keyring",
+    "tassel",
+    "hotel",
+    "brass",
+    "steel",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 0.222,
+    "depth": 0.032,
+    "height": 0.01
+  },
+  "triangles": 3956,
+  "seconds": 0,
+  "moving": [],
+  "grips": [
+    "Grip_Fob"
+  ],
+  "materials": [
+    "Brass",
+    "Key_Steel",
+    "Tassel"
+  ],
+  "bytes": 155352,
+  "sha256": "ff31dd5839cd667608b448d31272fa3dfeeaa9796f486f63ce6fc077060d94e5",
+  "repaintable": [],
+  "recipe": "models/room_key/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

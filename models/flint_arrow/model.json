@@ -1,0 +1,41 @@
+{
+  "id": "flint_arrow",
+  "title": "Copper Age arrow shaft",
+  "description": "A Copper Age hunting arrow: a whittled wooden shaft with three dark feathers bound on with thread and birch tar. The front ends in a notched bed for a stone point, which is not included. Nothing moves.",
+  "category": "container",
+  "tags": [
+    "arrow",
+    "archery",
+    "hunting",
+    "feathers",
+    "copper age",
+    "prehistoric",
+    "neolithic",
+    "archaeology",
+    "weapon",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 0.87,
+    "depth": 0.034,
+    "height": 0.03
+  },
+  "triangles": 14424,
+  "seconds": 0,
+  "moving": [],
+  "grips": [],
+  "materials": [
+    "Feather",
+    "Quill",
+    "Shaft",
+    "Tar",
+    "Thread"
+  ],
+  "bytes": 536616,
+  "sha256": "e3e9164c26be91f4a0e811e5a8922d64214a6b3c92895211df26b67e5ed32924",
+  "repaintable": [],
+  "recipe": "models/flint_arrow/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

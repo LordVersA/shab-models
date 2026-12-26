@@ -1,0 +1,46 @@
+{
+  "id": "hotel_entrance",
+  "title": "Glazed hotel entrance doors",
+  "description": "The street entrance of an old hotel: two glazed walnut doors with brass push bars and kick plates, and a glazed light above. Both leaves swing open into the lobby.",
+  "category": "architecture",
+  "tags": [
+    "door",
+    "double door",
+    "entrance",
+    "glass",
+    "hotel",
+    "lobby",
+    "walnut",
+    "brass",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 2.32,
+    "depth": 0.24,
+    "height": 3.171
+  },
+  "triangles": 3656,
+  "seconds": 2,
+  "moving": [
+    "Leaf_L",
+    "Leaf_R"
+  ],
+  "grips": [
+    "Grip_L",
+    "Grip_R"
+  ],
+  "materials": [
+    "Brass",
+    "Door_Glass",
+    "Walnut",
+    "Walnut_Dark"
+  ],
+  "bytes": 134248,
+  "sha256": "0347cf8a3a5d5792ea3b1085d25e4bd52b7fd873ab9dcceb1a55e2fbcd8db9d1",
+  "repaintable": [],
+  "recipe": "models/hotel_entrance/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

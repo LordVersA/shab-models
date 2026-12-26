@@ -1,0 +1,41 @@
+{
+  "id": "desk_bell",
+  "title": "Reception desk bell",
+  "description": "A hotel reception call bell: a brass dome on a dark round base with a push button on top. The button goes down when it is pressed.",
+  "category": "container",
+  "tags": [
+    "bell",
+    "desk bell",
+    "call bell",
+    "service bell",
+    "reception",
+    "hotel",
+    "brass",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 0.088,
+    "depth": 0.088,
+    "height": 0.062
+  },
+  "triangles": 2964,
+  "seconds": 2,
+  "moving": [
+    "Button"
+  ],
+  "grips": [
+    "Grip_Button"
+  ],
+  "materials": [
+    "Bell_Base",
+    "Brass"
+  ],
+  "bytes": 91432,
+  "sha256": "c6786b75e8d6999570a29962ccd57ed18905c7ded96bf87f993ea91b6750c367",
+  "repaintable": [],
+  "recipe": "models/desk_bell/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

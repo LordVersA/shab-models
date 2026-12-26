@@ -1,0 +1,42 @@
+{
+  "id": "copper_axe",
+  "title": "Copper Age axe",
+  "description": "A Copper Age axe: a knee-shaped yew haft with a small copper blade set in its fork, bound with leather strip over birch tar. Nothing moves; a hand holds the lower part of the haft.",
+  "category": "container",
+  "tags": [
+    "axe",
+    "tool",
+    "copper",
+    "copper age",
+    "prehistoric",
+    "neolithic",
+    "archaeology",
+    "weapon",
+    "wood",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 0.241,
+    "depth": 0.048,
+    "height": 0.624
+  },
+  "triangles": 9524,
+  "seconds": 0,
+  "moving": [],
+  "grips": [
+    "Grip_haft"
+  ],
+  "materials": [
+    "Copper",
+    "LeatherStrip",
+    "Tar",
+    "Yew"
+  ],
+  "bytes": 283908,
+  "sha256": "ce6c9ea6bc0e32c3ff4e6e1fcb61dd576933abb3639cabceadfebcbd420053ca",
+  "repaintable": [],
+  "recipe": "models/copper_axe/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

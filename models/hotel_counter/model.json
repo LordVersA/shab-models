@@ -1,0 +1,46 @@
+{
+  "id": "hotel_counter",
+  "title": "Hotel reception counter",
+  "description": "The reception counter of an old hotel in panelled walnut, with a marble top and a brass foot rail. The cash drawer on the staff side slides out and has a knob to hold.",
+  "category": "furniture",
+  "tags": [
+    "counter",
+    "reception",
+    "front desk",
+    "bar",
+    "hotel",
+    "lobby",
+    "drawer",
+    "walnut",
+    "marble",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 2.6,
+    "depth": 0.742,
+    "height": 1.08
+  },
+  "triangles": 5560,
+  "seconds": 2,
+  "moving": [
+    "Drawer"
+  ],
+  "grips": [
+    "Grip_Drawer"
+  ],
+  "materials": [
+    "Brass",
+    "Drawer_Felt",
+    "Marble",
+    "Walnut",
+    "Walnut_Dark"
+  ],
+  "bytes": 219476,
+  "sha256": "68da4212c72851f84367c0dc67c30c2bd945bf718dbdf5454a4d7c0ed2d81af0",
+  "repaintable": [],
+  "recipe": "models/hotel_counter/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "guest_ledger",
+  "title": "Open hotel guest book",
+  "description": "A big open guest book with worn leather covers, brass corners, two curved blocks of blank paper and a red ribbon. It lies flat, ready for your own writing. Nothing moves.",
+  "category": "container",
+  "tags": [
+    "book",
+    "ledger",
+    "guest book",
+    "register",
+    "open book",
+    "leather",
+    "paper",
+    "hotel",
+    "reception",
+    "vintage",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 0.514,
+    "depth": 0.399,
+    "height": 0.028
+  },
+  "triangles": 1328,
+  "seconds": 0,
+  "moving": [],
+  "grips": [],
+  "materials": [
+    "Brass",
+    "Leather",
+    "Page",
+    "Ribbon"
+  ],
+  "bytes": 54420,
+  "sha256": "61a7c0412b5d7796b1e327b0b753bcb0aa2270f5c6b822d4ad33e584f14deaf9",
+  "repaintable": [],
+  "recipe": "models/guest_ledger/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}

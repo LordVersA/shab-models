@@ -1,0 +1,41 @@
+{
+  "id": "copper_smelting",
+  "title": "Copper Age smelting place",
+  "description": "A Copper Age place for melting copper: a clay furnace with two blow pipes, a crucible in a split-stick holder and a sandstone mould for an axe blade. The crucible is its own part, held in the air ready to pour.",
+  "category": "street",
+  "tags": [
+    "furnace",
+    "smelting",
+    "copper",
+    "crucible",
+    "mould",
+    "clay",
+    "copper age",
+    "prehistoric",
+    "metalwork",
+    "archaeology",
+    "realistic"
+  ],
+  "status": "approved",
+  "size_m": {
+    "width": 2.048,
+    "depth": 0.971,
+    "height": 0.556
+  },
+  "triangles": 4672,
+  "seconds": 0,
+  "moving": [],
+  "grips": [],
+  "materials": [
+    "BurntClay",
+    "Clay",
+    "Sandstone",
+    "Stick"
+  ],
+  "bytes": 167040,
+  "sha256": "35389060392e874943c411a0f8e8170d99ff027854effa768d86f35d6b91f96c",
+  "repaintable": [],
+  "recipe": "models/copper_smelting/recipe.py",
+  "license": "MIT",
+  "author": "LordVersA"
+}
